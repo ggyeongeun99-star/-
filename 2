@@ -1,0 +1,38 @@
+# 업다운 게임
+
+import random as r
+
+print('업다운 게임')
+print('=' * 50)
+
+number = r.randint(1, 99)        # 1~99 사이의 난수 생성
+
+chance = 10                       # 기회 10회
+low = 1
+high = 99
+
+while chance > 0:
+    print()
+    print(f'남은 범위: ({low} ~ {high})')
+
+    player = int(input('생각한 숫자를 입력하세요: '))
+
+    chance -= 1
+
+    if player == number:
+        print('정답입니다!')
+        print(f'{10 - chance}번 만에 맞췄습니다.')
+        break
+
+    elif player < number:
+        print(f'Up! (남은 기회: {chance})')
+        low = player + 1
+
+    else:
+        print(f'Down! (남은 기회: {chance})')
+        high = player - 1
+
+else:
+    print()
+    print('기회를 모두 사용했습니다.')
+    print(f'정답은 {number}입니다.')
